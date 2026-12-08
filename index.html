@@ -338,6 +338,22 @@
       #guide .lead { align-self: end; }
       #guide .words { align-self: start; }
       .guide-actions .primary { min-width: 9em; }
+      /* The welcome's two ways in, as cards; the 3D view under them as a link. */
+      .guide-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .guide-modes[hidden] { display: none; }
+      .mode-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 12px; min-height: 0; border-radius: 12px; border: 1px solid var(--line, rgba(160,173,191,0.35)); background: transparent; color: inherit; text-align: center; }
+      .mode-card svg { width: 40px; height: 28px; color: var(--accent); margin-bottom: 4px; }
+      .mode-card .mode-name { font-weight: 600; }
+      .mode-card .mode-kind { font-size: 12px; color: var(--muted); }
+      .mode-card:hover, .mode-card:focus-visible { border-color: var(--accent); }
+      .mode-card:disabled { opacity: 0.55; }
+      #guide.choosing .art { display: none; }
+      #guide.choosing .body { grid-template-areas: "lead" "words"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+      #guide.choosing .guide-actions { justify-content: center; margin-top: 10px; }
+      #guide.choosing #guide-secondary { text-decoration: underline; border: 0; color: var(--muted); }
+      /* The postcard's frame over the picture while it is looked for (src/guide.ts). */
+      .guide-ghost .postcard-frame path { stroke: #53d4f5; stroke-width: 3; fill: none; stroke-linecap: round; }
+      .guide-ghost .postcard-frame rect { stroke: rgba(83,212,245,0.4); stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; }
       /* Landscape with little height: the drawing beside the words, so nothing shrinks to illegible. */
       @media (orientation: landscape) and (max-height: 560px) {
         body:not(.ui-framed) .guide:not(.research) .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
@@ -805,9 +821,9 @@
         @keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CNd_Tz8W.js"></script>
+    <script type="module" crossorigin src="./assets/index-GfktUbVG.js"></script>
   </head>
-  <body data-version="15:06 · 8a9ab36">
+  <body data-version="15:26 · 41650f1">
     <div id="app">
       <header id="top" class="surface">
         <div class="brand">
@@ -846,6 +862,17 @@
             <div id="guide-art" class="art"></div>
             <div class="words">
               <p id="guide-state" class="state" role="status" aria-live="polite"></p>
+              <!-- The welcome's choice: the table (the four steps) or a postcard (no steps). -->
+              <div id="guide-modes" class="guide-modes" hidden>
+                <button id="guide-table" class="mode-card">
+                  <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M20 4 L36 12 L20 20 L4 12 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 12 V16 L20 24 L36 16 V12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 11 v-3 h4 v5 M22 13 v-4 h3 v3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span class="mode-name">At the table</span><span class="mode-kind">AR CityScope</span>
+                </button>
+                <button id="guide-postcard" class="mode-card">
+                  <svg viewBox="0 0 40 28" aria-hidden="true"><rect x="5" y="4" width="30" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20 L16 12 L21 17 L25 13 L31 20" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                  <span class="mode-name">With a postcard</span><span class="mode-kind">AR Postcard</span>
+                </button>
+              </div>
               <div class="guide-actions">
                 <button id="guide-back" class="quiet">Back</button>
                 <button id="guide-restart" class="quiet" hidden>Start again</button>
