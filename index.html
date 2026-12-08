@@ -200,6 +200,20 @@
       /* Weighed over the adaptive frame's own rule (#ui-frame > :not(.scene-foot)), which gives its windows the taps. */
       #ui-frame > #guide.tapping, #guide.tapping { pointer-events: none; }
       #guide.tapping button { pointer-events: auto; }
+      /* The corners in AR: the window becomes a strip at the top, out of the table's way; the
+         table's ghost over the picture (src/tableGhost.ts) takes the drawing's place. */
+      #guide.tapping { height: auto; top: calc(var(--top-h, 52px) + 8px); transform: translateX(-50%); }
+      body.ui-framed #guide.tapping { top: calc(var(--top-end, 60px) + 8px); }
+      #guide.tapping .art, #guide.tapping .foot { display: none; }
+      #guide.tapping > header { padding-top: 6px; padding-bottom: 4px; }
+      #guide.tapping .body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lead" "words"; grid-template-rows: auto auto; gap: 6px; padding-top: 8px; padding-bottom: 10px; }
+      #guide.tapping h1 { font-size: 17px; }
+      #guide.tapping #guide-text { margin-top: 2px; font-size: 13px; }
+      #guide.tapping .lead, #guide.tapping .words { align-self: center; }
+      #guide.tapping .words { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      #guide.tapping .state { margin: 0; }
+      #guide.tapping .guide-actions { margin: 0 0 0 auto; flex-wrap: nowrap; }
+      #guide.tapping .guide-actions button { min-height: 36px; padding: 4px 12px; }
       /* Sizes by device, so every control is easy to hit: on a touch screen the title's VR · AR
          are real buttons, not small tags; a phone gets slimmer bars that leave the city
          room; a touch tablet (the Surface at 200%) gets everything larger. */
@@ -261,6 +275,8 @@
       @container frame (min-aspect-ratio: 5 / 4) {
         #guide { width: min(760px, calc(100% - 2 * var(--gap))); }
         #guide .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
+        /* Wide, the strip holds the words and the buttons in one row. */
+        #guide.tapping .body { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lead words"; grid-template-rows: auto; }
       }
       body.ui-framed .window.guide:not(.research) { top: calc(var(--top-end, 60px) + (100% - var(--top-end, 60px) - var(--bar-space, 60px)) / 2); }
       body.ui-framed .guide-toast { margin: 0; bottom: calc(var(--bar-space, 60px) + 8px); }
@@ -783,9 +799,9 @@
         @keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-1pXR57vM.js"></script>
+    <script type="module" crossorigin src="./assets/index-DJftuw0D.js"></script>
   </head>
-  <body data-version="12:24 · ad22786">
+  <body data-version="13:12 · cc28d27">
     <div id="app">
       <header id="top" class="surface">
         <div class="brand">
