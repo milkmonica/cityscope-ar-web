@@ -196,11 +196,10 @@
       /* The view in use: filled, as the toolbar's pressed buttons. */
       .brand button.mode[aria-pressed="true"] { color: #071018; background: var(--accent); border-color: var(--accent); }
       .window.guide:not(.research) { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 2 * var(--gap))); z-index: 5; }
-      .window.guide.compact { top: auto; bottom: var(--gap); transform: translateX(-50%); width: min(520px, calc(100% - 2 * var(--gap))); max-height: 46%; }
-      .window.guide.compact.top { top: var(--gap); bottom: auto; }
-      /* While the corners are tapped the strip never swallows a tap: a corner under it still counts; only its buttons take taps. */
-      .window.guide.compact { pointer-events: none; }
-      .window.guide.compact button { pointer-events: auto; }
+      /* While the corners are tapped the window never swallows a tap: a corner under it still counts; only its buttons take taps. */
+      /* Weighed over the adaptive frame's own rule (#ui-frame > :not(.scene-foot)), which gives its windows the taps. */
+      #ui-frame > #guide.tapping, #guide.tapping { pointer-events: none; }
+      #guide.tapping button { pointer-events: auto; }
       /* Sizes by device, so every control is easy to hit: on a touch screen the title's VR · AR
          are real buttons, not small tags; a phone gets slimmer bars that leave the city
          room; a touch tablet (the Surface at 200%) gets everything larger. */
@@ -257,21 +256,22 @@
       /* Windows between the two bars, wherever the bars really end (--top-end, --bar-space: uiTurn.ts). */
       body.ui-framed .window { top: calc(var(--top-end, 60px) + 8px); max-height: calc(100% - var(--top-end, 60px) - var(--bar-space, 60px) - 16px); }
       body.ui-framed .window.large:not(.docked) { height: min(700px, calc(100% - var(--top-end, 60px) - var(--bar-space, 60px) - 16px)); }
+      /* In the adaptive frame the guide follows the frame's own shape, not the screen's: turned, the frame of a phone held on its side is upright. */
+      #ui-frame { container: frame / size; }
+      @container frame (min-aspect-ratio: 5 / 4) {
+        #guide { width: min(760px, calc(100% - 2 * var(--gap))); }
+        #guide .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
+      }
       body.ui-framed .window.guide:not(.research) { top: calc(var(--top-end, 60px) + (100% - var(--top-end, 60px) - var(--bar-space, 60px)) / 2); }
-      body.ui-framed .window.guide.compact { top: auto; bottom: calc(var(--bar-space, 60px) + 8px); }
-      body.ui-framed .window.guide.compact.top { top: calc(var(--top-end, 60px) + 8px); bottom: auto; }
       body.ui-framed .guide-toast { margin: 0; bottom: calc(var(--bar-space, 60px) + 8px); }
       body.ui-framed .scene-foot { bottom: calc(var(--bar-space, 60px) + 8px); }
       /* Turned a quarter, the frame is wide and low, though the page is still upright: the bars in
-         one row and compact, the guide's steps as a narrow panel at the left. */
+         one row and compact. */
       body.ui-sideways #top { display: flex; min-height: 38px; }
       body.ui-sideways #top .brand { display: flex; }
       body.ui-sideways #top .brand .name { font-size: 14px; overflow: hidden; }
       body.ui-sideways #top button, body.ui-sideways #toolbar button, body.ui-sideways #clock, body.ui-sideways #playback { min-height: 34px; height: auto; }
       body.ui-sideways #toolbar { --button-h: 34px; }
-      body.ui-sideways .window.guide.compact, body.ui-sideways .window.guide.compact.top { top: calc(var(--top-end, 60px) + 8px); bottom: auto; left: var(--gap); transform: none; width: min(300px, 40%); }
-      body.ui-sideways .guide.compact .art { display: none; }
-      body.ui-sideways .guide.compact .body { grid-template-columns: minmax(0, 1fr); }
       /* The camera mode, as AR on Android: the camera's picture fills the whole screen, edge to edge; the bars
          and windows float over it in the adaptive frame (body.ui-framed, above). */
       body.camera #app { position: relative; padding: 0; grid-template: "scene" minmax(0, 1fr) / minmax(0, 1fr); }
@@ -288,23 +288,23 @@
         #status, body.ar #status { display: none !important; }
         #scene { border-radius: 0; }
         .window.guide:not(.research) { top: 50%; max-height: calc(100% - 108px); }
-        /* Lying on its side, the steps that need the table in view go to a narrow panel on the left, without their drawing: the centre (and its cross) stays free. */
-        .window.guide.compact, .window.guide.compact.top { top: 54px; bottom: auto; left: max(var(--gap), env(safe-area-inset-left)); transform: none; width: min(300px, 40%); max-height: calc(100% - 108px); }
-        .guide.compact .art { display: none; }
-        .guide.compact .body { grid-template-columns: minmax(0, 1fr); }
         .guide-toast { bottom: calc(var(--bar-h, 42px) + 12px); }
       }
       .guide > header { align-items: center; }
       .guide .guide-count { margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
       .guide .body { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+      /* The step's words first, under the step count; then the drawing; then the buttons. Where the drawing sits beside the words, it spans both. */
+      :where(#guide) .body { grid-template-areas: "lead" "art" "words"; grid-template-rows: auto minmax(0, 1fr) auto; }
+      /* One size for every step (the window's own limits still apply): the drawing keeps its size, the words are kept short to fit, the buttons stay at the bottom. */
+      #guide { height: 460px; }
+      #guide .lead { grid-area: lead; }
+      #guide .art { grid-area: art; align-self: center; }
+      #guide .art .tap-frame img { width: 100%; }
+      #guide .art > svg { width: 100%; height: 100%; max-width: 360px; }
+      #guide .words { grid-area: words; }
       .guide .art { display: flex; justify-content: center; }
       .guide .art canvas, .guide .art svg, .guide .art img { width: 100%; max-width: 360px; height: auto; display: block; }
-      /* Compact: the small drawing beside the words, so the instruction and its buttons fit without scrolling. */
-      .guide.compact .body { grid-template-columns: minmax(96px, 0.42fr) minmax(0, 1fr); align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-      .guide.compact .art svg { max-width: 170px; }
-      .guide.compact .guide-actions { margin-top: 8px; }
       .guide h1 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 650; text-align: left; }
-      .guide.compact h1 { font-size: 17px; }
       .guide p { margin: 6px 0 0; text-align: left; }
       .guide .state { color: var(--accent); min-height: 0; }
       /* A corner accepted: green, the same green as its marker on the table. */
@@ -312,12 +312,13 @@
       .guide .state:empty, .guide .foot:empty { display: none; }
       .guide .foot { font-size: 12px; }
       .guide-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+      /* Beside the drawing, the words and the buttons keep together, the pair centred on it. */
+      #guide .lead { align-self: end; }
+      #guide .words { align-self: start; }
       .guide-actions .primary { min-width: 9em; }
       /* Landscape with little height: the drawing beside the words, so nothing shrinks to illegible. */
       @media (orientation: landscape) and (max-height: 560px) {
-        .guide:not(.research) .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
-        .window.guide.compact { max-height: 60%; }
-        .guide.compact .art svg { max-width: 170px; }
+        body:not(.ui-framed) .guide:not(.research) .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
       }
       .guide-toast { position: absolute; left: 50%; bottom: var(--gap); transform: translateX(-50%); z-index: 5; margin: 0; padding: 10px 16px; width: max-content; max-width: calc(100% - 2 * var(--gap)); text-align: center; }
       /* The camera mode (src/cameraView.ts): the camera's picture behind the transparent scene, a layer over it for the corner taps, and numbered handles to drag. */
@@ -335,19 +336,25 @@
       .guide .phone { animation: sway 2.6s ease-in-out infinite; transform-origin: 120px 64px; }
       .guide .ring { animation: ring 2.6s ease-in-out infinite; }
       .guide .pulse { animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      /* The corners: the position's table with a hand over it, rising from below to tap in time with the corner's pulse. */
+      .guide .tap-frame { position: relative; width: 100%; max-width: 360px; }
+      /* The hand's forearm may run below the drawing, past the wrist, before it fades out. */
+      .guide .tap-frame svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+      .guide .hand { animation: tap 1.6s ease-in-out infinite; }
+      @keyframes tap { 0%, 100% { transform: translateY(14px); } 8%, 22% { transform: translateY(0); } 45% { transform: translateY(14px); } }
       @keyframes sway { 0%, 100% { transform: translateX(-26px) rotate(-6deg); } 50% { transform: translateX(26px) rotate(6deg); } }
       @keyframes ring { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
       @keyframes pulse { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
-        .guide .phone, .guide .ring, .guide .pulse { animation: none; }
+        .guide .phone, .guide .ring, .guide .pulse, .guide .hand { animation: none; }
         .guide .ring { opacity: 1; }
       }
       input[type="file"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
       [hidden] { display: none !important; }
       /* A wide, not short screen (a tablet): the drawing beside the words, wider, so the guide is low enough to need no scrolling. */
       @media (min-width: 760px) and (min-aspect-ratio: 5 / 4) {
-        #guide:not(.compact) { width: min(760px, calc(100% - 2 * var(--gap))); }
-        #guide:not(.compact) .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+        body:not(.ui-framed) #guide { width: min(760px, calc(100% - 2 * var(--gap))); }
+        body:not(.ui-framed) #guide .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
       }
       .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -776,9 +783,9 @@
         @keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DR9FanZK.js"></script>
+    <script type="module" crossorigin src="./assets/index-q49RSGtI.js"></script>
   </head>
-  <body data-version="19:38 · 72fe801">
+  <body data-version="12:09 · f3e90a7">
     <div id="app">
       <header id="top" class="surface">
         <div class="brand">
@@ -806,14 +813,16 @@
         <!-- The guided welcome (src/guide.ts): over the scene, never resizing it. -->
         <section id="guide" class="window surface guide" role="dialog" aria-labelledby="guide-title" hidden>
           <header>
-            <p id="guide-step" class="guide-count">Step 1 of 5</p>
+            <p id="guide-step" class="guide-count">Step 1 of 4</p>
             <div class="actions"><button id="guide-close" class="quiet">Close</button></div>
           </header>
           <div class="body">
-            <div id="guide-art" class="art"></div>
-            <div class="words">
+            <div class="lead">
               <h1 id="guide-title"></h1>
               <p id="guide-text"></p>
+            </div>
+            <div id="guide-art" class="art"></div>
+            <div class="words">
               <p id="guide-state" class="state" role="status" aria-live="polite"></p>
               <div class="guide-actions">
                 <button id="guide-back" class="quiet">Back</button>
@@ -1305,6 +1314,6 @@
         </div>
       </div>
 
-    </div>
+    </div>
   </body>
 </html>
