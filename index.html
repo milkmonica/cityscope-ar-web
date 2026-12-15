@@ -189,10 +189,10 @@
       .brand button.mode { min-height: 0; height: auto; margin: 0; background: transparent; cursor: pointer; }
       .brand button.mode:hover { color: var(--accent); border-color: var(--accent); }
       .brand .modes { display: flex; gap: 4px; }
-      /* Reset: an icon beside VR and AR; amber for the few seconds it waits for its second tap. */
-      .brand button.mode.reset { display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; }
-      .brand button.mode.reset svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .brand button.mode.reset.armed { color: #1b1304; background: var(--amber); border-color: var(--amber); }
+      /* The menu: the way in use and a chevron, as tall as the clock and Pause beside it (a quiet button like them). */
+      #top button.menu { flex: none; gap: 4px; color: var(--accent); border-color: var(--accent); font-weight: 600; white-space: nowrap; }
+      #top button.menu svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      #top button.menu:hover, #top button.menu[aria-expanded="true"] { background: rgba(83, 212, 245, 0.14); }
       /* The view in use: filled, as the toolbar's pressed buttons. */
       .brand button.mode[aria-pressed="true"] { color: #071018; background: var(--accent); border-color: var(--accent); }
       .window.guide:not(.research) { top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 2 * var(--gap))); z-index: 5; }
@@ -356,8 +356,12 @@
       #guide.choosing .guide-actions { justify-content: center; margin-top: 10px; }
       #guide.choosing #guide-secondary { text-decoration: underline; border: 0; color: var(--muted); }
       /* The postcard's frame over the picture while it is looked for (src/guide.ts). */
-      .guide-ghost .postcard-frame path { stroke: #53d4f5; stroke-width: 3; fill: none; stroke-linecap: round; }
-      .guide-ghost .postcard-frame rect { stroke: rgba(83,212,245,0.4); stroke-width: 1.5; stroke-dasharray: 6 6; fill: none; }
+      .guide-ghost .postcard-frame .corner { stroke: #53d4f5; stroke-width: 3; fill: none; stroke-linecap: round; }
+      .guide-ghost .postcard-frame .edge { stroke: rgba(83,212,245,0.55); stroke-width: 1.2; stroke-dasharray: 6 5; fill: none; }
+      .guide-ghost .postcard-frame .roofs { fill: #fff; stroke: #fff; stroke-width: 0.6; }
+      .guide-ghost .postcard-frame .river { fill: rgba(83,212,245,0.4); stroke: #53d4f5; stroke-width: 1.5; }
+      .guide-ghost .postcard-frame text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #e8edf5; font-size: 13px; font-weight: 600; paint-order: stroke; stroke: rgba(0,0,0,0.45); stroke-width: 3px; }
+      .guide-ghost .postcard-frame .river-name { fill: #fff; font-weight: 700; }
       /* Landscape with little height: the drawing beside the words, so nothing shrinks to illegible. */
       @media (orientation: landscape) and (max-height: 560px) {
         body:not(.ui-framed) .guide:not(.research) .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "art lead" "art words"; grid-template-rows: 1fr 1fr; align-items: center; }
@@ -825,17 +829,16 @@
         @keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CdWAiXc5.js"></script>
+    <script type="module" crossorigin src="./assets/index-CzHXW3nM.js"></script>
   </head>
-  <body data-version="13:37 · ee5ccae">
+  <body data-version="17:53 · 5ef4912">
     <div id="app">
       <header id="top" class="surface">
         <div class="brand">
           <span class="name">CityScope Volpe</span>
-          <div class="modes" role="group" aria-label="View">
-            <button id="mode-vr" class="mode" aria-pressed="true" title="VR: the 3D view, free to turn and zoom">VR</button>
-            <button id="guide-open" class="mode" aria-pressed="false" title="AR: place the city on the table; in AR, tap again to place it anew">AR</button>
-            <button id="reset-view" class="mode reset" type="button" aria-label="Reset the view" title="Reset: removes the model and the points and clears everything"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9" /><path d="M20 4v5h-5" /></svg></button>
+          <div class="modes">
+            <!-- One button: the way in use, and the welcome's menu to change it (src/guide.ts). -->
+            <button id="guide-open" class="quiet menu" aria-haspopup="dialog" aria-controls="guide" title="Change the way in: the table, a postcard or the VR view"><span id="mode-name">VR view</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
           </div>
           <span id="context" class="visually-hidden" aria-live="polite"></span>
         </div>
@@ -880,6 +883,9 @@
               <div class="guide-actions">
                 <button id="guide-back" class="quiet">Back</button>
                 <button id="guide-restart" class="quiet" hidden>Start again</button>
+                <!-- Opened from the title's menu: place the city anew, or set everything back as it opened. -->
+                <button id="guide-realign" class="quiet" hidden>Re-align</button>
+                <button id="guide-reset" class="quiet" hidden>Start over</button>
                 <button id="guide-secondary" class="quiet" hidden></button>
                 <button id="guide-primary" class="primary"></button>
               </div>
@@ -1369,6 +1375,6 @@
         </div>
       </div>
 
-    </div>
+    </div>
   </body>
 </html>
