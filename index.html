@@ -348,7 +348,11 @@
       .mode-card:hover, .mode-card:focus-visible { border-color: var(--accent); }
       .mode-card:disabled { opacity: 0.55; }
       #guide.choosing .art { display: none; }
-      #guide.choosing .body { grid-template-areas: "lead" "words"; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+      /* One column, centred, on every screen: weighed over the wide screens' drawing-beside-words layout. */
+      body #guide.guide.choosing .body { grid-template-areas: "lead" "words"; grid-template-columns: minmax(0, 34rem); grid-template-rows: auto auto; justify-content: center; align-content: safe center; align-items: start; }
+      body #guide.guide.choosing .lead, body #guide.guide.choosing .words { align-self: start; justify-self: stretch; }
+      #guide.choosing .lead, #guide.choosing .lead p, #guide.choosing h1, #guide.choosing .foot { text-align: center; }
+      #guide.choosing .lead { justify-items: center; }
       #guide.choosing .guide-actions { justify-content: center; margin-top: 10px; }
       #guide.choosing #guide-secondary { text-decoration: underline; border: 0; color: var(--muted); }
       /* The postcard's frame over the picture while it is looked for (src/guide.ts). */
@@ -821,9 +825,9 @@
         @keyframes appear { from { opacity: 0; transform: translateY(-4px); } }
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-CISdhu0f.js"></script>
+    <script type="module" crossorigin src="./assets/index-CdWAiXc5.js"></script>
   </head>
-  <body data-version="15:36 · 30c0bdf">
+  <body data-version="13:37 · ee5ccae">
     <div id="app">
       <header id="top" class="surface">
         <div class="brand">
@@ -1365,6 +1369,6 @@
         </div>
       </div>
 
-    </div>
+    </div>
   </body>
 </html>
